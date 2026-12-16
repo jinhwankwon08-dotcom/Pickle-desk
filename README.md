@@ -3,8 +3,8 @@
 여러 피클(Pickle)이 같은 책상에서 함께 일하는 **실시간 협업 웹페이지**입니다.
 설치도, 회원가입도 필요 없어요. 주소만 열면 바로 쓸 수 있어요.
 
-- **라이브 주소**: https://jinhwankwon08-dotcom.github.io/pickle-desk/
-- **저장소**: https://github.com/jinhwankwon08-dotcom/pickle-desk
+- **라이브 주소**: https://jinhwankwon08-dotcom.github.io/Pickle-desk/ (저장소 Settings → Pages → Deploy from a branch: `main` / `/ (root)` 를 켜면 열려요)
+- **저장소**: https://github.com/jinhwankwon08-dotcom/Pickle-desk
 
 ## 주요 기능
 
@@ -43,6 +43,7 @@
   - 답변은 협업 채팅에 바로 올라가고(원하면 끌 수 있어요), **＋ 작업으로 추가** / **🗒 메모로 붙이기**도 가능해요.
   - 키가 없으면 무료 Gemini 키 발급 안내가 인라인으로 표시돼요.
 - 모델 이름은 AI 설정에서 직접 바꿀 수 있어요(기본: `gemini-2.0-flash`, `claude-sonnet-4-5`).
+- 응답에 실패하면(키 오류·한도 초과·네트워크) 모달 안에 친절한 안내가 표시돼요.
 
 ## 파일 구성
 

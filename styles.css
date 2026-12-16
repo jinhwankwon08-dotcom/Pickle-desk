@@ -391,7 +391,7 @@ a { color: #1E5FA8; }
 }
 .desk-sticky {
   position: absolute;
-  right: 18px;
+  right: 112px;
   top: 50%;
   transform: translateY(-50%) rotate(-2deg);
   background: #FFF6C8;
