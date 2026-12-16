@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>피클 합동 비서실 · 협업 데스크</title>
+<meta name="description" content="여러 피클이 같은 책상에서 함께 일하는 실시간 협업 데스크 — 작업 보드, 공용 메모·링크 패드, 실시간 채팅.">
+<meta name="theme-color" content="#FFF6E5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='21' fill='%23FFD9E6' stroke='%23F59AB8' stroke-width='4'/%3E%3Ccircle cx='23' cy='26' r='4.2' fill='%233b2a24'/%3E%3Ccircle cx='41' cy='26' r='4.2' fill='%233b2a24'/%3E%3Cpath d='M27 33 q5 5 10 0' stroke='%23C2185B' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ctext x='32' y='56' text-anchor='middle' font-size='22' font-weight='700' fill='%23C2185B'%3E%E3%85%88%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ HEADER ============ -->
+  <header class="topbar panel">
+    <div class="brand">
+      <span class="brand-mascot" id="brandMascot" aria-hidden="true"></span>
+      <div class="brand-text">
+        <h1 class="brand-title">피클 합동 비서실 <span class="brand-dot">·</span> <span class="brand-accent">협업 데스크</span></h1>
+        <p class="brand-sub">같은 책상에서 함께 일하는 우리들의 공간</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <button type="button" class="room-chip" id="roomChip" title="방 이름 바꾸기 · 초대 링크">
+        <span class="room-icon" aria-hidden="true">🏠</span>
+        <span class="room-text">방 <b id="roomLabel">main</b></span>
+      </button>
+      <div class="avatar-bar" id="avatarBar" aria-label="온라인 피클"></div>
+      <span class="conn-pill connecting" id="connPill" role="status" aria-live="polite" title="연결 상태">
+        <i class="conn-dot" aria-hidden="true"></i><span id="connText">연결 중…</span>
+      </span>
+      <button type="button" class="btn btn-primary" id="copyInviteBtn">초대 링크 복사</button>
+      <button type="button" class="btn btn-ai" id="aiSettingsBtn" aria-label="AI 도우미 설정">🤖 AI 설정</button>
+      <button type="button" class="btn btn-ghost" id="settingsBtn" aria-label="방과 연결 설정">⚙ 설정</button>
+    </div>
+  </header>
+
+  <!-- ============ STUDIO / PRESENCE ============ -->
+  <section class="panel studio" aria-labelledby="studioTitle">
+    <div class="studio-head">
+      <div>
+        <h2 id="studioTitle" class="studio-title">오늘의 협업 데스크</h2>
+        <p class="muted">지금 이 책상에 모인 피클들</p>
+      </div>
+      <span class="online-pill" id="onlinePill">온라인 <b>1</b>명</span>
+    </div>
+
+    <div class="studio-body">
+      <div class="scene" id="scene" aria-label="협업 데스크 풍경">
+        <svg class="scene-window" viewBox="0 0 240 150" aria-hidden="true">
+          <rect x="2" y="2" width="236" height="146" rx="18" fill="#DDF0FF" stroke="#A9CDEB" stroke-width="4"/>
+          <rect x="118" y="4" width="5" height="142" fill="#F4FBFF" opacity=".95"/>
+          <rect x="4" y="72" width="232" height="5" fill="#F4FBFF" opacity=".95"/>
+          <circle cx="192" cy="40" r="17" fill="#FFE07A"/>
+          <path d="M38 60 q4 -17 22 -14 q10 -18 30 -8 q16 2 14 22 q-16 6 -66 0 Z" fill="#ffffff" opacity=".95"/>
+        </svg>
+
+        <div class="scene-members" id="sceneMembers"></div>
+
+        <div class="desk-surface" aria-hidden="true">
+          <div class="desk-inner">
+            <div class="desk-sticky">오늘도 화이팅! 🥒</div>
+          </div>
+        </div>
+
+        <svg class="scene-prop scene-laptop" viewBox="0 0 160 110" aria-hidden="true">
+          <rect x="8" y="4" width="144" height="88" rx="13" fill="#2F3A4C"/>
+          <rect x="20" y="19" width="42" height="8" rx="4" fill="#54C4F0"/>
+          <rect x="20" y="35" width="96" height="8" rx="4" fill="#54D69A"/>
+          <rect x="20" y="51" width="64" height="8" rx="4" fill="#F48FC0"/>
+          <rect x="20" y="67" width="112" height="8" rx="4" fill="#F5C542"/>
+          <rect x="0" y="92" width="160" height="14" rx="7" fill="#3C485C"/>
+        </svg>
+
+        <svg class="scene-prop scene-mug" viewBox="0 0 60 60" aria-hidden="true">
+          <ellipse cx="30" cy="32" rx="25" ry="23" fill="#ffffff" stroke="#D9C8B4" stroke-width="3"/>
+          <ellipse cx="30" cy="32" rx="16" ry="14" fill="#7A4B2A"/>
+          <ellipse cx="24" cy="28" rx="6" ry="4" fill="#9A6238" opacity=".7"/>
+        </svg>
+      </div>
+
+      <aside class="me-card" aria-label="내 피클 프로필">
+        <div class="me-card-head">
+          <span id="meAvatarPreview" class="me-avatar"></span>
+          <div>
+            <b id="meNamePreview">내 피클</b>
+            <div class="muted small">내 프로필 · 바꾸면 바로 반영돼요</div>
+          </div>
+        </div>
+        <label class="fld">
+          <span class="fld-label">이름</span>
+          <input type="text" id="meName" maxlength="14" autocomplete="off" placeholder="예: 젬마">
+        </label>
+        <div class="fld">
+          <span class="fld-label">받침 캐릭터</span>
+          <div class="consonant-picker" id="meConsonants" role="group" aria-label="받침 캐릭터 고르기"></div>
+        </div>
+        <div class="fld">
+          <span class="fld-label">색</span>
+          <div class="color-picker" id="meColors" role="group" aria-label="색 고르기"></div>
+        </div>
+        <div class="fld">
+          <span class="fld-label">지금 상태</span>
+          <div class="status-picker" id="meStatuses" role="group" aria-label="상태 고르기"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ WORKSPACE ============ -->
+  <main class="workspace">
+    <section class="panel board" aria-labelledby="boardTitle">
+      <div class="panel-head">
+        <div>
+          <h2 id="boardTitle" class="panel-title">실시간 작업 보드 <span class="title-en">Kanban</span></h2>
+          <p class="muted">작업을 추가하고, 버튼 한 번으로 옮겨요.</p>
+        </div>
+        <div class="board-head-actions">
+          <button type="button" class="btn btn-ai" id="boardSummaryBtn">✨ 보드 요약</button>
+          <button type="button" class="btn btn-primary" id="addTaskBtn">＋ 작업 추가</button>
+        </div>
+      </div>
+      <div class="kanban" id="kanban"></div>
+    </section>
+
+    <div class="side-stack">
+      <section class="panel notes" aria-labelledby="notesTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="notesTitle" class="panel-title">공용 메모 &amp; 링크 패드</h2>
+            <p class="muted">짧은 메모나 링크를 붙여 두세요.</p>
+          </div>
+          <span class="count-badge" id="notesCount">0</span>
+        </div>
+        <form class="note-form" id="noteForm" autocomplete="off">
+          <input type="text" id="noteInput" maxlength="300" placeholder="메모나 링크(https://…)를 붙여넣으세요">
+          <div class="note-form-row">
+            <div class="color-picker mini" id="noteColors" role="group" aria-label="메모 색 고르기"></div>
+            <button type="submit" class="btn btn-primary btn-sm" id="noteAddBtn">메모 붙이기</button>
+          </div>
+        </form>
+        <div class="notes-grid" id="notesGrid"></div>
+      </section>
+
+      <section class="panel chat" aria-labelledby="chatTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="chatTitle" class="panel-title">실시간 협업 채팅</h2>
+            <p class="muted">작업 변경 알림도 여기로 와요.</p>
+          </div>
+          <span class="count-badge live" id="chatOnlineBadge">● 온라인</span>
+        </div>
+        <div class="chat-ai-row">
+          <button type="button" class="btn btn-ai btn-sm" id="aiAskBtn">✨ AI에게 물어보기</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="aiSummaryBtn">📋 보드 요약</button>
+        </div>
+        <div class="chat-list" id="chatList" role="log" aria-live="polite" aria-label="채팅 메시지"></div>
+        <form class="chat-form" id="chatForm" autocomplete="off">
+          <input type="text" id="chatInput" maxlength="500" placeholder="메시지를 입력하세요…">
+          <button type="submit" class="btn btn-primary" id="chatSendBtn">전송</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>피클 합동 비서실 · 협업 데스크 — 방 이름이 같은 피클끼리 실시간으로 이어져요.</p>
+    <p class="footer-note">무료 공개 브로커(MQTT)로 동기화돼요. 방 링크를 아는 사람은 내용을 볼 수 있으니 민감한 정보는 올리지 마세요.</p>
+  </footer>
+</div>
+
+<!-- ============ ONBOARDING MODAL ============ -->
+<div class="modal-backdrop" id="onboardModal" hidden>
+  <div class="modal modal-onboard" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+    <div class="onboard-preview" id="onboardPreview"></div>
+    <h2 id="onboardTitle">어떤 피클로 입장할까요?</h2>
+    <p class="modal-sub">이름·받침 캐릭터·색·상태를 골라 주세요. 언제든 바꿀 수 있어요.</p>
+    <label class="fld">
+      <span class="fld-label">이름</span>
+      <input id="obName" maxlength="14" autocomplete="off" placeholder="예: 젬마">
+    </label>
+    <div class="fld">
+      <span class="fld-label">받침 캐릭터</span>
+      <div class="consonant-picker" id="obConsonants" role="group" aria-label="받침 캐릭터 고르기"></div>
+    </div>
+    <div class="fld">
+      <span class="fld-label">색</span>
+      <div class="color-picker" id="obColors" role="group" aria-label="색 고르기"></div>
+    </div>
+    <div class="fld">
+      <span class="fld-label">지금 상태</span>
+      <div class="status-picker" id="obStatuses" role="group" aria-label="상태 고르기"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary btn-lg btn-block" id="obEnter">이 방으로 입장하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SETTINGS MODAL ============ -->
+<div class="modal-backdrop" id="settingsModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <button type="button" class="modal-x" data-close="settingsModal" aria-label="닫기">×</button>
+    <h2 id="settingsTitle">방 · 연결 설정</h2>
+
+    <section class="settings-sec">
+      <h3>초대 링크</h3>
+      <div class="copy-row">
+        <input type="text" id="inviteLinkInput" readonly aria-label="초대 링크">
+        <button type="button" class="btn btn-primary btn-sm" id="copyInviteBtn2">복사</button>
+      </div>
+      <p class="hint">링크를 받은 피클은 누르자마자 같은 방으로 들어와요.</p>
+    </section>
+
+    <section class="settings-sec">
+      <h3>방 이름 바꾸기</h3>
+      <div class="copy-row">
+        <input type="text" id="roomInput" maxlength="24" placeholder="main" autocomplete="off" spellcheck="false" aria-label="방 이름">
+        <button type="button" class="btn btn-dark btn-sm" id="roomApplyBtn">이동</button>
+      </div>
+      <p class="hint">영문 소문자·숫자·<code>-</code> <code>_</code>만 쓸 수 있어요. 방마다 보드와 메모가 따로 보관돼요.</p>
+    </section>
+
+    <section class="settings-sec">
+      <h3>실시간 연결 상태</h3>
+      <p class="hint" id="connDetail">…</p>
+    </section>
+
+    <section class="settings-sec">
+      <h3>Firebase Realtime Database <span class="opt">선택</span></h3>
+      <p class="hint">전용 저장소를 쓰고 싶다면 Firebase 콘솔에서 만든 Realtime Database 주소를 넣어 주세요. 비워 두면 무료 공개 브로커로 자동 동기화돼요. (Realtime Database 규칙에서 read·write를 열어 둔 테스트용 DB만 사용하세요.)</p>
+      <input type="url" id="fbUrlInput" placeholder="https://내-프로젝트-default-rtdb.firebaseio.com" autocomplete="off" spellcheck="false" aria-label="Firebase Realtime Database URL">
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary btn-sm" id="fbSaveBtn">저장하고 다시 연결</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="fbClearBtn">사용 안 함</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ TASK MODAL ============ -->
+<div class="modal-backdrop" id="taskModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <button type="button" class="modal-x" data-close="taskModal" aria-label="닫기">×</button>
+    <h2 id="taskModalTitle">새 작업 추가</h2>
+    <label class="fld">
+      <span class="fld-label">작업 제목</span>
+      <input id="tTitle" maxlength="70" autocomplete="off" placeholder="예: 주간 보고서 정리">
+    </label>
+    <div class="form-row">
+      <label class="fld">
+        <span class="fld-label">담당 피클</span>
+        <select id="tAssignee"></select>
+      </label>
+      <label class="fld">
+        <span class="fld-label">태그</span>
+        <input id="tTag" maxlength="14" list="tagSuggestions" autocomplete="off" placeholder="예: 자료">
+        <datalist id="tagSuggestions">
+          <option value="일반"></option>
+          <option value="자료"></option>
+          <option value="공유"></option>
+          <option value="검토"></option>
+          <option value="긴급"></option>
+          <option value="오픈"></option>
+        </datalist>
+      </label>
+    </div>
+    <div class="form-row">
+      <label class="fld">
+        <span class="fld-label">상태</span>
+        <select id="tCol">
+          <option value="todo">대기</option>
+          <option value="doing">진행 중</option>
+          <option value="done">완료</option>
+        </select>
+      </label>
+      <label class="fld">
+        <span class="fld-label">진행률 <b id="tProgressLabel">0%</b></span>
+        <input type="range" id="tProgress" min="0" max="100" step="5" value="0">
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-danger-ghost" id="taskDeleteBtn" hidden>삭제</button>
+      <span class="grow"></span>
+      <button type="button" class="btn btn-ghost" id="taskCancelBtn">취소</button>
+      <button type="button" class="btn btn-primary" id="taskSaveBtn">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AI SETTINGS MODAL ============ -->
+<div class="modal-backdrop" id="aiSettingsModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aiSettingsTitle">
+    <button type="button" class="modal-x" data-close="aiSettingsModal" aria-label="닫기">×</button>
+    <h2 id="aiSettingsTitle">🤖 AI 도우미 설정</h2>
+    <p class="modal-sub">Gemini·Claude 중 가진 열쇠(API 키)로 협업 데스크의 AI 도우미를 불러요. 보드·메모를 함께 읽고 답해 줘요.</p>
+    <div class="ai-status">
+      <span class="ai-key-chip" id="chipGemini">Gemini · 키 없음</span>
+      <span class="ai-key-chip" id="chipClaude">Claude · 키 없음</span>
+    </div>
+
+    <section class="settings-sec">
+      <h3>Gemini API 키 <span class="opt">Google AI Studio · 무료 키</span></h3>
+      <div class="key-row">
+        <input type="password" id="geminiKeyInput" placeholder="AIza…" autocomplete="off" spellcheck="false" aria-label="Gemini API 키">
+        <button type="button" class="key-eye" data-toggle-key="geminiKeyInput" aria-label="Gemini 키 보기 또는 숨기기">👁</button>
+      </div>
+      <p class="hint">무료 키 발급: <a class="key-link" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/app/apikey →</a></p>
+    </section>
+
+    <section class="settings-sec">
+      <h3>Claude API 키 <span class="opt">Anthropic</span></h3>
+      <div class="key-row">
+        <input type="password" id="claudeKeyInput" placeholder="sk-ant-…" autocomplete="off" spellcheck="false" aria-label="Claude API 키">
+        <button type="button" class="key-eye" data-toggle-key="claudeKeyInput" aria-label="Claude 키 보기 또는 숨기기">👁</button>
+      </div>
+      <p class="hint">키 발급: <a class="key-link" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">console.anthropic.com/settings/keys →</a></p>
+    </section>
+
+    <section class="settings-sec">
+      <h3>모델 이름 <span class="opt">고급 · 보통은 그대로</span></h3>
+      <div class="form-row">
+        <label class="fld" style="margin-bottom:0"><span class="fld-label">Gemini 모델</span><input type="text" id="geminiModelInput" maxlength="60" placeholder="gemini-2.0-flash" autocomplete="off" spellcheck="false"></label>
+        <label class="fld" style="margin-bottom:0"><span class="fld-label">Claude 모델</span><input type="text" id="claudeModelInput" maxlength="60" placeholder="claude-sonnet-4-5" autocomplete="off" spellcheck="false"></label>
+      </div>
+    </section>
+
+    <div class="privacy-note">
+      🔒 입력한 키는 <b>이 브라우저(localStorage)에만</b> 저장돼요. 깃허브 저장소나 다른 사람에게 보내지 않고, AI에게 물어볼 때만 Google 또는 Anthropic 서버로 바로 전송돼요. 공용 컴퓨터라면 사용 후 <b>키 지우기</b>를 눌러 주세요.
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" id="aiSaveBtn">저장하고 닫기</button>
+      <button type="button" class="btn btn-danger-ghost" id="aiClearBtn">키 지우기</button>
+      <span class="grow"></span>
+      <button type="button" class="btn btn-ghost" data-close="aiSettingsModal">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AI ASK MODAL ============ -->
+<div class="modal-backdrop" id="aiAskModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aiAskTitle">
+    <button type="button" class="modal-x" data-close="aiAskModal" aria-label="닫기">×</button>
+    <h2 id="aiAskTitle">✨ AI에게 물어보기</h2>
+    <p class="modal-sub">지금 작업 보드·메모·최근 채팅을 함께 보내고 답을 받아요.</p>
+
+    <div id="aiAskNoKey" class="guide-box" hidden>
+      <b>아직 AI 열쇠(API 키)가 없어요.</b><br>
+      Google AI Studio에서 무료 Gemini 키를 1분이면 만들 수 있어요.
+      <ol>
+        <li><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/app/apikey</a> 에 접속해요.</li>
+        <li>Google 계정으로 로그인하고 <b>Create API key</b>를 눌러요.</li>
+        <li>만든 키를 복사해 <b>🤖 AI 설정</b>에 붙여 넣으면 끝!</li>
+      </ol>
+      <button type="button" class="btn btn-ai btn-sm" id="aiAskOpenSettings">🤖 AI 설정 열기</button>
+    </div>
+
+    <div id="aiAskForm" hidden>
+      <div class="fld">
+        <span class="fld-label">어느 AI에게 물어볼까요?</span>
+        <div class="provider-toggle" id="aiProviderToggle">
+          <button type="button" class="provider-btn" data-provider="gemini">Gemini <small>키 없음</small></button>
+          <button type="button" class="provider-btn" data-provider="claude">Claude <small>키 없음</small></button>
+        </div>
+      </div>
+      <label class="fld">
+        <span class="fld-label">무엇을 물어볼까요?</span>
+        <textarea id="aiPrompt" maxlength="500" placeholder="예: 우리 보드 요약하고 다음 할 일 3가지 제안해 줘"></textarea>
+      </label>
+      <div class="quick-chips" id="aiQuickChips">
+        <button type="button" class="chip" data-prompt="board-summary">📋 보드 요약</button>
+        <button type="button" class="chip" data-prompt="next-actions">✅ 다음 할 일 3가지</button>
+        <button type="button" class="chip" data-prompt="notes-organize">🗒 메모 정리</button>
+      </div>
+      <label class="check-row"><input type="checkbox" id="aiAutoPost" checked> 답변을 협업 채팅에 바로 올리기</label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ai" id="aiSendBtn">✨ 물어보기</button>
+        <span class="grow"></span>
+        <button type="button" class="btn btn-ghost" data-close="aiAskModal">닫기</button>
+      </div>
+      <div id="aiAskStatus" style="margin-top:10px"></div>
+      <div id="aiResultWrap" hidden style="margin-top:10px">
+        <div class="ai-reply-meta" id="aiReplyMeta"></div>
+        <div class="ai-reply" id="aiReply"></div>
+        <div class="ai-answer-actions">
+          <button type="button" class="btn btn-ai btn-sm" id="aiAddTaskBtn">＋ 작업으로 추가</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="aiAddNoteBtn">🗒 메모로 붙이기</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="aiPostAgainBtn">💬 채팅에 다시 올리기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script src="mqtt.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
