@@ -938,8 +938,10 @@
     }).join('');
     if (list.length > 6) html += '<span class="av-more" title="더 많은 피클">+' + (list.length - 6) + '</span>';
     bar.innerHTML = html;
-    $('onlineCount').textContent = String(list.length);
-    $('chatOnlineBadge').textContent = '● 온라인 ' + list.length;
+    var oc = $('onlineCount');
+    if (oc) oc.textContent = String(list.length);
+    var cob = $('chatOnlineBadge');
+    if (cob) cob.textContent = '● 온라인 ' + list.length;
   }
   function renderScene() {
     var list = activeMembers();
@@ -951,7 +953,7 @@
         '<div class="name-tag">' + esc(m.name) + (m.isMe ? ' <span class="me-mark">나</span>' : '') + '</div>' +
       '</div>';
     }).join('');
-    $('onlinePill').innerHTML = '온라인 <b>' + list.length + '</b>명';
+    $('onlinePill').innerHTML = '온라인 <b id="onlineCount">' + list.length + '</b>명';
   }
   function resolveAssignee(t) {
     var all = activeMembers();
